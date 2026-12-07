@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧱 ჭის ბანდა — BAND OF WALL (Est. 2000) 🕳️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pattern: repeating-linear-gradient(
+        45deg,
+        #15002b,
+        #15002b 22px,
+        #220042 22px,
+        #220042 44px
+      );
+    }
+
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background: var(--bg-pattern);
+      color: #ffffff;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', 'Noto Sans Georgian', monospace;
+    }
+
+    /* 2000s Retro Borders & Shadows */
+    .y2k-box {
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0px #000, -2px -2px 0px #fff inset;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .y2k-box:hover {
+      transform: translate(-2px, -2px) rotate(-0.4deg);
+      box-shadow: 9px 9px 0px #ff00cc, -2px -2px 0px #fff inset;
+    }
+
+    .win95-window {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #404040;
+      border-bottom: 3px solid #404040;
+      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.85);
+    }
+
+    .win95-titlebar {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: white;
+      font-weight: 900;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .win95-btn {
+      background: #c0c0c0;
+      color: #000;
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .win95-btn:active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: translate(1px, 1px);
+    }
+
+    /* Rainbow 3D Text */
+    .rainbow-3d {
+      background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #39ff14, #00ffff, #ff00cc, #ff0000);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowMove 3s linear infinite;
+      filter: drop-shadow(3px 3px 0px #000) drop-shadow(-1px -1px 0px #fff);
+    }
+
+    @keyframes rainbowMove {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Blinking 2000s Badge */
+    @keyframes blinkBadge {
+      0%, 49% { opacity: 1; transform: scale(1); }
+      50%, 100% { opacity: 0.4; transform: scale(0.96); }
+    }
+    .blink-2000 {
+      animation: blinkBadge 1.1s infinite;
+    }
+
+    /* Marquee Ticker */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeAnim 24s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeAnim {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+
+    /* Brick Wall Pattern */
+    .brick-bg {
+      background-color: #9b2226;
+      background-image: 
+        linear-gradient(335deg, rgba(0,0,0,0.35) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0,0,0,0.35) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(0,0,0,0.35) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(0,0,0,0.35) 23px, transparent 23px);
+      background-size: 58px 58px;
+      background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+    }
+
+    /* Floating Emojis */
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(12deg); }
+    }
+    .float-anim {
+      animation: floatEmoji 3s ease-in-out infinite;
+    }
+
+    /* Well Splash Ripple & Coin Drop */
+    @keyframes wellRipple {
+      0% { transform: scale(0.7); opacity: 1; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .ripple-active {
+      animation: wellRipple 0.8s ease-out forwards;
+    }
+
+    @keyframes coinFall {
+      0% { transform: translateY(-45px) rotateY(0deg); opacity: 1; }
+      80% { transform: translateY(35px) rotateY(720deg); opacity: 1; }
+      100% { transform: translateY(50px) rotateY(900deg); opacity: 0; }
+    }
+    .coin-dropping {
+      animation: coinFall 0.55s ease-in forwards;
+    }
+
+    /* Background Floating Symbols Canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen pb-16">
+
+  <!-- Retro Background Floating Emojis Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Floating Decorative Emojis -->
+  <div class="fixed top-20 left-3 text-4xl pointer-events-none z-10 float-anim hidden sm:block">🧱</div>
+  <div class="fixed top-44 right-4 text-4xl pointer-events-none z-10 float-anim hidden sm:block" style="animation-delay: 0.8s;">🥟</div>
+  <div class="fixed bottom-24 left-5 text-4xl pointer-events-none z-10 float-anim hidden sm:block" style="animation-delay: 1.5s;">🕳️</div>
+  <div class="fixed bottom-16 right-5 text-4xl pointer-events-none z-10 float-anim hidden sm:block" style="animation-delay: 2.1s;">🍻</div>
+
+  <!-- Top Retro Control Bar -->
+  <div class="relative z-20 bg-black border-b-4 border-[#39ff14] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+    <div class="flex items-center gap-2">
+      <span class="bg-[#ff00cc] text-white font-black px-2 py-0.5 border border-white blink-2000">🚧 ჭის პორტალი v2.0</span>
+      <span class="bg-[#fff01f] text-black font-black px-2 py-0.5 hidden md:inline">WELL vs WALL — შეცდომა, რომელიც ლეგენდად იქცა!</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="soundToggleBtn" onclick="toggleSound()" class="win95-btn px-3 py-1 text-xs">
+        🔊 ხმა: ჩართულია
+      </button>
+      <button onclick="resetAllData()" class="win95-btn px-3 py-1 text-xs bg-red-300" title="ყველა ფოტოს და ტექსტის გასუფთავება">
+        🔄 რესეტი
+      </button>
+    </div>
+  </div>
+
+  <!-- Scrolling Marquee Ticker -->
+  <div class="relative z-20 bg-[#fff01f] text-black border-b-4 border-black py-1.5 font-black text-sm sm:text-base marquee-wrap">
+    <div class="marquee-content">
+      🧱 კეთილი იყოს თქვენი მობრძანება „ჭის ბანდის“ (BAND OF WALL) ოფიციალურ საიტზე! • 🕳️ ყველაფერი უბნის ჭასთან დგომით დაიწყო • 🥟 ვინც ხინკალს ჩანგლით შეჭამს, ჭაში ჩადის • ☕ კაფეში 1 ყავაზე 4 საათი ჯდომა ჩვენი სპორტია • 🚨 ინგლისურის მასწავლებლებს ვთხოვთ ნუ გაგვისწორებენ „Wall“-ს!
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-20 max-w-6xl mx-auto px-3 sm:px-6 pt-6 space-y-12">
+
+    <!-- 1. HERO SECTION & ORIGIN STORY -->
+    <header class="brick-bg y2k-box rounded-xl p-5 sm:p-8 text-center relative overflow-hidden">
+      <div class="bg-black/85 border-4 border-[#00ffff] rounded-lg p-5 sm:p-8 backdrop-blur-sm">
+        <div class="flex flex-wrap justify-center gap-2 mb-4">
+          <span class="bg-[#39ff14] text-black font-black px-3 py-1 text-xs sm:text-sm border-2 border-black rotate-[-2deg]">★ უბნის ჭის მცველები ★</span>
+          <span class="bg-[#ff00cc] text-white font-black px-3 py-1 text-xs sm:text-sm border-2 border-white rotate-[2deg]">NO ENGLISH ALLOWED</span>
+          <span class="bg-[#00ffff] text-black font-black px-3 py-1 text-xs sm:text-sm border-2 border-black rotate-[-1deg]">11 ლეგენდა</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-2 rainbow-3d leading-tight">
+          ჭის ბანდა
+        </h1>
+        <div class="pixel-font text-lg sm:text-2xl md:text-3xl text-[#fff01f] mb-5 tracking-wider drop-shadow-[3px_3px_0_#ff00cc]">
+          ★ BAND OF WALL ★
+        </div>
+
+        <!-- Origin Story Box -->
+        <div class="max-w-3xl mx-auto bg-[#1a0033] border-4 border-dashed border-[#39ff14] p-4 sm:p-5 rounded-xl mb-6 text-left sm:text-center">
+          <div class="inline-block bg-[#39ff14] text-black font-black text-xs px-2.5 py-0.5 rounded mb-2">
+            📜 ოფიციალური ისტორია (როგორ გაჩნდა სახელი)
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+            ყველაფერი დაიწყო უბანში, ნამდვილ ჭასთან საათობით დგომითა და ლაპარაკით. როცა გადავწყვიტეთ ბანდისთვის მაგარი ინგლისური სახელი დაგვერქმია, გვინდოდა <span class="text-[#00ffff] underline">Band of Well</span> (ჭის ბანდა), მაგრამ შეცდომით დავწერეთ <span class="text-[#ff00cc] font-black">Band of Wall</span> (კედლის ბანდა). მას მერე ასე დარჩა — იმიტომ რომ კედელივით ვდგავართ ერთმანეთის გვერდით და ჭასავით უძირო მადა გვაქვს! 🧱🕳️🥟
+          </p>
+        </div>
+
+        <!-- Live Fun Counters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+          <div class="bg-black border-2 border-[#fff01f] p-3 rounded-lg">
+            <div class="text-xs text-gray-300 font-bold">🕳️ ჭასთან გატარებული დრო</div>
+            <div class="text-xl sm:text-2xl font-black text-[#fff01f] mt-1">9,842 საათი</div>
+          </div>
+          <div class="bg-black border-2 border-[#ff00cc] p-3 rounded-lg">
+            <div class="text-xs text-gray-300 font-bold">🥟 ნაჭამი ხინკალი (სულ)</div>
+            <div id="khinkaliCounter" class="text-xl sm:text-2xl font-black text-[#ff00cc] mt-1">14,520 ცალი</div>
+          </div>
+          <div class="bg-black border-2 border-[#00ffff] p-3 rounded-lg">
+            <div class="text-xs text-gray-300 font-bold">☕ კაფეში ჯდომის რეკორდი</div>
+            <div class="text-xl sm:text-2xl font-black text-[#00ffff] mt-1">1 ყავა = 4.5 სთ</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. WHEEL OF SHAME & SUPRA (ცოდვებისა და სუფრის ბორბალი) -->
+    <section class="win95-window rounded-lg overflow-hidden">
+      <div class="win95-titlebar">
+        <span>🎡 Supra_Wheel_2000.exe — სუფრისა და ცოდვების ბორბალი</span>
+        <span class="bg-[#39ff14] text-black px-2 py-0.5 text-xs font-black">100% სამართლიანი</span>
+      </div>
+
+      <div class="p-5 sm:p-8 bg-gradient-to-br from-[#1e1b4b] via-[#311042] to-[#0f172a] text-white">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <h2 class="text-2xl sm:text-4xl font-black text-[#fff01f] drop-shadow-[2px_2px_0_#000]">
+            🎡 ვის უწევს დღეს? დაატრიალე ბორბალი!
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-200 mt-1">
+            აირჩიე სიტუაცია, დაატრიალე ბორბალი და ბედისწერა (და ჭა) გადაწყვეტს, 11 წევრიდან ვის გაუმართლა!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <!-- Wheel Canvas Container -->
+          <div class="relative flex flex-col items-center justify-center">
+            <!-- Pointer Arrow -->
+            <div class="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[28px] border-t-[#fff01f] drop-shadow-[0_3px_0_#000] z-10 -mb-3"></div>
+            <canvas id="wheelCanvas" width="340" height="340" class="max-w-full h-auto rounded-full border-4 border-black shadow-[0_0_0_5px_#ff00cc,0_10px_25px_rgba(0,0,0,0.8)] bg-black"></canvas>
+          </div>
+
+          <!-- Controls & Result -->
+          <div class="space-y-4 bg-black/75 border-4 border-[#00ffff] p-5 rounded-xl">
+            <div>
+              <label class="block text-xs sm:text-sm font-black text-[#39ff14] mb-2 uppercase">
+                🎯 რისთვის ვატრიალებთ ბორბალს?
+              </label>
+              <select id="wheelTaskSelect" class="w-full bg-[#111827] text-white border-4 border-[#fff01f] rounded-lg p-3 font-black text-sm sm:text-base focus:outline-none">
+                <option value="კისრულობს ხინკალს მთელი ბანდისთვის! 🥟">🥟 ვინ კისრულობს ხინკალს?</option>
+                <option value="მიდის მაღაზიაში წყალზე და სასუსნავებზე! 🏃‍♂️">🏃‍♂️ ვინ მიდის მაღაზიაში?</option>
+                <option value="იხდის საერთო ტაქსის ფულს სახლში წასვლისას! 🚕">🚕 ვინ იხდის ტაქსის ფულს?</option>
+                <option value="დგას დღეს ჭასთან მორიგედ და ელოდება დანარჩენებს! 🕳️">🕳️ ვინ დგას დღეს ჭასთან მორიგედ?</option>
+                <option value="იხდის კაფეში ბოლო რაუნდის ანგარიშს! ☕">☕ ვინ იხდის კაფეში ყავას/სასმელს?</option>
+                <option value="ურეკავს საბას და არკვევს სად არის სინამდვილეში! 📞">📞 ვინ ურეკავს დაგვიანებულებს?</option>
+              </select>
+            </div>
+
+            <button id="spinWheelBtn" onclick="spinWheel()" class="w-full bg-[#ff00cc] hover:bg-[#e600b8] text-white font-black text-lg sm:text-xl py-4 px-6 rounded-xl border-4 border-black shadow-[5px_5px_0_#39ff14] active:translate-y-1 transition">
+              🎰 დაატრიალე ბორბალი!
+            </button>
+
+            <div id="wheelResultBox" class="bg-[#1a0033] border-4 border-dashed border-[#fff01f] rounded-xl p-4 min-h-[95px] flex flex-col items-center justify-center text-center">
+              <span class="text-xs text-gray-400 font-bold">შედეგი აქ გამოჩნდება:</span>
+              <p id="wheelResultText" class="text-base sm:text-lg font-black text-[#fff01f] mt-1">
+                დააჭირე ღილაკს და გაიგე ვის უწევს! 👇
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE WELL ORACLE ("ჩაიხედე ჭაში") & EXCUSE GENERATOR -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Well Oracle -->
+      <section class="win95-window rounded-lg overflow-hidden flex flex-col">
+        <div class="win95-titlebar">
+          <span>🕳️ Well_Oracle.exe — ჩაიხედე ჭაში</span>
+          <span class="bg-[#00ffff] text-black px-2 py-0.5 text-xs font-black">20 თეთრი</span>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-gradient-to-b from-[#0f172a] to-[#000000] text-white text-center flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-black text-[#00ffff] mb-2">
+              🔮 ჩაიხედე უბნის ჭაში
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 mb-4">
+              ჩააგდე 20-თეთრიანი ჭაში და მოუსმინე ექოს — რას ამბობს ჭა დღევანდელ დღეზე!
+            </p>
+
+            <!-- Interactive SVG Well -->
+            <div class="relative inline-block cursor-pointer group my-2" onclick="consultWell()">
+              <div id="wellRipple" class="absolute inset-0 rounded-full border-4 border-[#00ffff] opacity-0 pointer-events-none"></div>
+              <!-- Animated Falling Coin -->
+              <div id="fallingCoin" class="absolute left-1/2 -translate-x-1/2 top-16 w-7 h-7 rounded-full bg-[#fff01f] border-2 border-black text-black font-black text-xs flex items-center justify-center opacity-0 pointer-events-none z-20">
+                20
+              </div>
+
+              <svg class="w-44 h-44 mx-auto transition-transform duration-200 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="110,15 25,75 195,75" fill="#ff00cc" stroke="#000" stroke-width="5"/>
+                <polygon points="110,25 42,70 178,70" fill="#fff01f" stroke="#000" stroke-width="3"/>
+                <rect x="45" y="75" width="14" height="65" fill="#8B4513" stroke="#000" stroke-width="4"/>
+                <rect x="161" y="75" width="14" height="65" fill="#8B4513" stroke="#000" stroke-width="4"/>
+                <line x1="110" y1="75" x2="110" y2="118" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
+                <polygon points="98,115 122,115 118,135 102,135" fill="#00ffff" stroke="#000" stroke-width="3"/>
+                <ellipse cx="110" cy="140" rx="70" ry="18" fill="#050505" stroke="#39ff14" stroke-width="4"/>
+                <rect x="35" y="140" width="150" height="65" rx="8" fill="#b91c1c" stroke="#000" stroke-width="5"/>
+                <line x1="35" y1="162" x2="185" y2="162" stroke="#000" stroke-width="4"/>
+                <line x1="35" y1="184" x2="185" y2="184" stroke="#000" stroke-width="4"/>
+                <line x1="85" y1="140" x2="85" y2="162" stroke="#000" stroke-width="4"/>
+                <line x1="135" y1="140" x2="135" y2="162" stroke="#000" stroke-width="4"/>
+                <line x1="60" y1="162" x2="60" y2="184" stroke="#000" stroke-width="4"/>
+                <line x1="110" y1="162" x2="110" y2="184" stroke="#000" stroke-width="4"/>
+                <line x1="160" y1="162" x2="160" y2="184" stroke="#000" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-3 mt-2">
+            <button onclick="consultWell()" class="w-full bg-[#39ff14] hover:bg-[#32e010] text-black font-black text-sm sm:text-base px-4 py-3 rounded-xl border-4 border-black shadow-[4px_4px_0_#ff00cc] active:translate-y-1 transition">
+              🪙 ჩააგდე 20 თეთრი ჭაში!
+            </button>
+            <div class="bg-black border-4 border-[#fff01f] rounded-xl p-3 min-h-[85px] flex items-center justify-center">
+              <p id="wellOutputText" class="text-sm sm:text-base font-black text-[#fff01f]">
+                👆 დააჭირე ჭას და მოისმინე ჭის ექო...
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Excuse Generator (გაპრავების გენერატორი) -->
+      <section class="win95-window rounded-lg overflow-hidden flex flex-col">
+        <div class="win95-titlebar">
+          <span>🏃‍♂️ Gapraveba_Gen.exe — დაგვიანების გენერატორი</span>
+          <span class="bg-[#ff00cc] text-white px-2 py-0.5 text-xs font-black">SOS</span>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-gradient-to-b from-[#2e1065] to-[#090d16] text-white text-center flex-1 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-black text-[#ff00cc] drop-shadow-[2px_2px_0_#000] mb-2">
+              ⏰ „5 წუთში მანდ ვარ“ გენერატორი
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 mb-5">
+              იგვიანებ ჭასთან, კაფეში ან სახინკლეში? დააჭირე ღილაკს, დააკოპირე მზა „გაპრავება“ და ჩააგდე ბანდის ჩატში!
+            </p>
+
+            <div class="text-6xl my-4">🤥💬</div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-black border-4 border-[#00ffff] rounded-xl p-4 min-h-[105px] flex items-center justify-center relative">
+              <p id="excuseOutputText" class="text-sm sm:text-base font-black text-[#00ffff]">
+                „უკვე გამოვედი სახლიდან, პროსტა ლიფტი გაიჭედა და მეზობლის ძაღლს ვეხმარები...“
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button onclick="generateExcuse()" class="flex-1 bg-[#fff01f] hover:bg-yellow-300 text-black font-black text-sm sm:text-base px-4 py-3 rounded-xl border-4 border-black shadow-[4px_4px_0_#00ffff] active:translate-y-1 transition">
+                🎲 ახალი გაპრავება
+              </button>
+              <button id="copyExcuseBtn" onclick="copyExcuse()" class="bg-[#00ffff] hover:bg-cyan-300 text-black font-black text-sm sm:text-base px-4 py-3 rounded-xl border-4 border-black shadow-[4px_4px_0_#ff00cc] active:translate-y-1 transition">
+                📋 კოპირება
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. THE CREW (11 MEMBERS DOSSIER WITH DIRECT PHOTO UPLOAD) -->
+    <section>
+      <div class="bg-[#ff00cc] border-4 border-black rounded-xl p-4 sm:p-6 mb-6 shadow-[6px_6px_0_#39ff14] flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-black text-white drop-shadow-[3px_3px_0_#000]">
+            🕵️‍♂️ ბანდის 11 ოფიციალური წევრი
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-[#fff01f] mt-1">
+            📸 დააჭირე ნებისმიერ ბარათზე <b>„ფოტოს ჩასმა“</b>-ს და ატვირთე მეგობრის ფოტო! ტექსტის შეცვლაც შეგიძლია <b>„✏️ შეცვლა“</b> ღილაკით.
+          </p>
+        </div>
+        <span class="bg-black text-[#39ff14] font-black px-4 py-2 rounded-lg border-2 border-[#39ff14] text-xs sm:text-sm whitespace-nowrap">
+          სრული შემადგენლობა: 11/11 🔥
+        </span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 5. THE CONSTITUTION OF BAND OF WALL -->
+    <section class="win95-window rounded-lg overflow-hidden">
+      <div class="win95-titlebar">
+        <span>📜 C:\BAND_OF_WALL\ჭის_კონსტიტუცია.txt</span>
+        <span class="bg-[#fff01f] text-black px-2 py-0.5 text-xs font-black">სავალდებულოა ყველასთვის</span>
+      </div>
+      <div class="p-5 sm:p-8 bg-[#fffbeb] text-black">
+        <h2 class="text-2xl sm:text-3xl font-black text-center mb-6 underline decoration-wavy decoration-[#ff00cc]">
+          ⚖️ ჭის ბანდის წმინდა კონსტიტუცია
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#ff00cc]">
+            <span class="bg-black text-[#39ff14] font-black px-2 py-0.5 text-xs">მუხლი №1</span>
+            <h3 class="font-black text-lg mt-1">ინგლისურის შესწორების აკრძალვა</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">ვინც იტყვის რომ „ჭა“ ინგლისურად „Well“ არის და არა „Wall“, ის კისრულობს პირველ პორცია ხინკალს.</p>
+          </div>
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#00ffff]">
+            <span class="bg-black text-[#00ffff] font-black px-2 py-0.5 text-xs">მუხლი №2</span>
+            <h3 class="font-black text-lg mt-1">ხინკლის ეტიკეტი</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">ხინკლის ჩანგლით ჭამა ისჯება ბანდიდან დროებითი გარიცხვით და უბნის ჭასთან 1-საათიანი ყარაულობით.</p>
+          </div>
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#39ff14]">
+            <span class="bg-black text-[#fff01f] font-black px-2 py-0.5 text-xs">მუხლი №3</span>
+            <h3 class="font-black text-lg mt-1">„თქთუ“-ს დიალექტის კანონი</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">თათუს მიერ ჩატში სწრაფად აკრეფილი ნებისმიერი გაუგებარი სიტყვა ავტომატურად ითვლება გასაგებ პასუხად.</p>
+          </div>
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#fff01f]">
+            <span class="bg-black text-[#ff00cc] font-black px-2 py-0.5 text-xs">მუხლი №4</span>
+            <h3 class="font-black text-lg mt-1">„5 წუთში მანდ ვარ“ კოეფიციენტი</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">როცა ბანდის წევრი წერს „გზაში ვარ“, რეალური ლოდინის დრო მრავლდება 3-ზე.</p>
+          </div>
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#ff00cc]">
+            <span class="bg-black text-[#39ff14] font-black px-2 py-0.5 text-xs">მუხლი №5</span>
+            <h3 class="font-black text-lg mt-1">კაფეში ჯდომის წესი</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">თუ ერთი ყავა შეუკვეთე, უფლება გაქვს მაგიდასთან იჯდე მინიმუმ 3 საათი და განიხილო მთელი სამყარო.</p>
+          </div>
+          <div class="bg-white border-4 border-black p-4 rounded-lg shadow-[4px_4px_0_#00ffff]">
+            <span class="bg-black text-[#00ffff] font-black px-2 py-0.5 text-xs">მუხლი №6</span>
+            <h3 class="font-black text-lg mt-1">უბნის ჭის სოლიდარობა</h3>
+            <p class="text-sm font-semibold text-gray-700 mt-1">სადაც არ უნდა წავიდეთ — ბარში, სუფრაზე თუ ქალაქგარეთ — შეკრების მთავარი წერტილი მაინც ჩვენი ჭაა!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE WALL OF MEMES & GROUP PHOTOS -->
+    <section class="brick-bg y2k-box rounded-xl p-5 sm:p-8">
+      <div class="bg-black/90 border-4 border-[#fff01f] rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-4xl font-black text-[#39ff14] drop-shadow-[2px_2px_0_#ff00cc]">
+              🧱 სირცხვილისა და დიდების კედელი (THE WALL)
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1">
+              მიაკარი საერთო ფოტოები სუფრიდან, კაფედან ან ჭასთან გადაღებული სასაცილო კადრები!
+            </p>
+          </div>
+          <label class="cursor-pointer bg-[#fff01f] hover:bg-yellow-300 text-black font-black px-4 py-3 rounded-xl border-4 border-black shadow-[4px_4px_0_#ff00cc] active:translate-y-1 transition text-sm sm:text-base whitespace-nowrap">
+            ➕ ფოტოს მიკვრა კედელზე
+            <input type="file" accept="image/*" class="hidden" onchange="addWallPhoto(event)" />
+          </label>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="wallGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RETRO FOOTER & VISITOR COUNTER -->
+    <footer class="text-center space-y-4 pt-4">
+      <div class="inline-block bg-black border-4 border-[#39ff14] px-6 py-3 rounded-lg shadow-[5px_5px_0_#ff00cc]">
+        <p class="text-xs text-[#00ffff] font-bold mb-1">👁️ ჭაში ჩამხედავთა რაოდენობა (VISITOR COUNTER):</p>
+        <div id="visitorCounter" class="pixel-font text-xl sm:text-2xl text-[#39ff14] tracking-widest">
+          001337
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 text-xs font-black">
+        <span class="bg-blue-700 text-white px-2 py-1 border border-white">BEST VIEWED WITH KHINKALI</span>
+        <span class="bg-purple-700 text-white px-2 py-1 border border-white">MADE WITH 🧱 & 🕳️</span>
+        <span class="bg-green-700 text-white px-2 py-1 border border-white">BAND OF WALL FOREVER</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Custom Modal for Editing Bio or Adding Photo Caption -->
+  <div id="customModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="win95-window max-w-md w-full rounded-lg overflow-hidden">
+      <div class="win95-titlebar">
+        <span id="modalTitle">✏️ რედაქტირება</span>
+        <button onclick="closeModal()" class="bg-red-600 text-white px-2 text-xs border border-black font-black">X</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="modalBody" class="space-y-3"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal()" class="win95-btn px-4 py-1.5 text-sm">გაუქმება</button>
+          <button id="modalSaveBtn" class="win95-btn px-4 py-1.5 text-sm bg-[#39ff14]">💾 შენახვა</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. RETRO 8-BIT WEB AUDIO SOUND EFFECTS
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playRetroSound(type = 'beep') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'beep') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'splash') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(700, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.25);
+          osc.frequency.exponentialRampToValueAtTime(450, now + 0.42);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        } else if (type === 'tick') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(340, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        } else if (type === 'win') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554, now + 0.1);
+          osc.frequency.setValueAtTime(659, now + 0.2);
+          osc.frequency.setValueAtTime(880, now + 0.3);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch (e) {
+        // Ignore if audio context requires interaction
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = soundEnabled ? '🔊 ხმა: ჩართულია' : '🔇 ხმა: გამორთულია';
+      if (soundEnabled) playRetroSound('beep');
+    }
+
+    // ==========================================
+    // 2. FLOATING Y2K BACKGROUND CANVAS
+    // ==========================================
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const bgSymbols = ['🧱', '🕳️', '🥟', '☕', '🍻', '★', 'WALL'];
+    let particles = [];
+
+    function initBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        speed: 0.4 + Math.random() * 0.9,
+        char: bgSymbols[Math.floor(Math.random() * bgSymbols.length)],
+        size: 16 + Math.floor(Math.random() * 14)
+      }));
+    }
+    window.addEventListener('resize', initBgCanvas);
+    initBgCanvas();
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgCtx.fillStyle = '#39ff14';
+      particles.forEach(p => {
+        bgCtx.font = `bold ${p.size}px monospace`;
+        bgCtx.fillText(p.char, p.x, p.y);
+        p.y -= p.speed;
+        if (p.y < -30) {
+          p.y = bgCanvas.height + 20;
+          p.x = Math.random() * bgCanvas.width;
+        }
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // ==========================================
+    // 3. 11 BAND MEMBERS DATA (PURE FRIEND HUMOR, NO MOVIE REFS)
+    // ==========================================
+    const defaultMembers = [
+      {
+        id: 'gio_m',
+        name: 'გიო',
+        nickname: '„მორფეუსი“ 🎩',
+        superpower: 'ჭასთან დგომისას ისეთი სერიოზული სახით ყვება ნებისმიერ ამბავს, თითქოს ქვეყნის ბედი წყდება.',
+        emoji: '🎩',
+        color: 'bg-[#111827] text-[#39ff14] border-[#39ff14]',
+        badgeColor: 'bg-[#39ff14] text-black',
+        photo: null
+      },
+      {
+        id: 'luka_n',
+        name: 'ლუკა',
+        nickname: '„ნეო“ ⚡',
+        superpower: 'სუფრაზე ანგარიშის მოტანის მომენტში ტელეფონზე „ძალიან მნიშვნელოვანი ზარი“ ურეკავს.',
+        emoji: '⚡',
+        color: 'bg-[#1e1b4b] text-[#00ffff] border-[#00ffff]',
+        badgeColor: 'bg-[#00ffff] text-black',
+        photo: null
+      },
+      {
+        id: 'tatu',
+        name: 'თათუ',
+        nickname: '„თქთუ“ ⌨️',
+        superpower: 'ჩატში წერს სინათლის სიჩქარით, ოღონდ სულ გვერდითა ასოებით — მისი მესიჯების გაშიფრვას ცალკე ნიჭი უნდა.',
+        emoji: '⌨️',
+        color: 'bg-[#4a044e] text-[#fff01f] border-[#ff00cc]',
+        badgeColor: 'bg-[#ff00cc] text-white',
+        photo: null
+      },
+      {
+        id: 'temo',
+        name: 'თემო',
+        nickname: '„გალა“ 🎤',
+        superpower: 'უბრალოდ ყავის დასალევადაც რომ გამოვიდეს ჭასთან, მაინც ისე გამოიყურება, თითქოს გალა-საღამოზე მიდის.',
+        emoji: '🌟',
+        color: 'bg-[#7f1d1d] text-white border-[#fff01f]',
+        badgeColor: 'bg-[#fff01f] text-black',
+        photo: null
+      },
+      {
+        id: 'giorgi',
+        name: 'გიორგი',
+        nickname: '„ჭის მთავარი ინჟინერი“ 🧱',
+        superpower: 'ზუსტად იცის, რატომ ჰქვია ბანდას Band of Wall და არა Well — და ამას სუფრაზე ყველას უმტკიცებს.',
+        emoji: '🧱',
+        color: 'bg-[#064e3b] text-[#39ff14] border-[#39ff14]',
+        badgeColor: 'bg-[#39ff14] text-black',
+        photo: null
+      },
+      {
+        id: 'nino',
+        name: 'ნინო',
+        nickname: '„შეკრების ორგანიზატორი“ 📋',
+        superpower: 'ერთადერთი ადამიანი, რომელიც ცდილობს ეს 11 კაცი ერთ დროს და ერთ ადგილას შეკრიბოს (და მაინც გიჟდება).',
+        emoji: '👑',
+        color: 'bg-[#3b0764] text-[#00ffff] border-[#ff00cc]',
+        badgeColor: 'bg-[#ff00cc] text-white',
+        photo: null
+      },
+      {
+        id: 'nini',
+        name: 'ნინი',
+        nickname: '„ამბების მთხრობელი“ 🗣️',
+        superpower: '5-წუთიან მაღაზიაში ჩასვლას ისე ყვება, თითქოს 3-დღიანი თავგადასავალი გადახდა თავს.',
+        emoji: '🎭',
+        color: 'bg-[#831843] text-[#fff01f] border-[#fff01f]',
+        badgeColor: 'bg-[#fff01f] text-black',
+        photo: null
+      },
+      {
+        id: 'keti',
+        name: 'ქეთი',
+        nickname: '„მე ხომ გეუბნებოდით“ 🔮',
+        superpower: 'კაფეში შეკვეთიდან 2 წუთში ზუსტად იცის, ვისი საჭმელი მოვა პირველი და ვინ იტყვის „ჩემიც გამასინჯე“.',
+        emoji: '💅',
+        color: 'bg-[#1e3a8a] text-white border-[#00ffff]',
+        badgeColor: 'bg-[#00ffff] text-black',
+        photo: null
+      },
+      {
+        id: 'gvantsa',
+        name: 'გვანცა',
+        nickname: '„სიცილის გენერატორი“ 😂',
+        superpower: 'იწყებს სიცილს სრულიად უმიზეზოდ ჭასთან დგომისას და 10 წამში მთელ ბანდას იატაკზე აგორებს.',
+        emoji: '🤣',
+        color: 'bg-[#713f12] text-[#39ff14] border-[#39ff14]',
+        badgeColor: 'bg-[#39ff14] text-black',
+        photo: null
+      },
+      {
+        id: 'saba',
+        name: 'საბა',
+        nickname: '„5 წუთში მანდ ვარ“ ⏳',
+        superpower: 'სახლიდან ჯერ არ გამოსულა, მაგრამ ჩატში უკვე წერს: „ბიჭო ჭასთან ვუხვევ უკვე“.',
+        emoji: '🐢',
+        color: 'bg-[#312e81] text-[#fff01f] border-[#ff00cc]',
+        badgeColor: 'bg-[#ff00cc] text-white',
+        photo: null
+      },
+      {
+        id: 'gigi',
+        name: 'გიგი',
+        nickname: '„ხინკლის სომელიე“ 🥟',
+        superpower: 'სუფრაზე შეუცდომლად ცნობს, რომელი ხინკალია ქალაქური და რომელი მთიულური, სანამ თეფშს მაგიდაზე დადებენ.',
+        emoji: '🥟',
+        color: 'bg-[#18181b] text-[#00ffff] border-[#fff01f]',
+        badgeColor: 'bg-[#fff01f] text-black',
+        photo: null
+      }
+    ];
+
+    let members = JSON.parse(localStorage.getItem('bandOfWall_members_v2')) || defaultMembers;
+
+    function saveMembers() {
+      try {
+        localStorage.setItem('bandOfWall_members_v2', JSON.stringify(members));
+      } catch (e) {
+        showToast('⚠️ ფოტო ძალიან დიდია მეხსიერებისთვის, სცადე უფრო პატარა ზომის ფოტო!');
+      }
+    }
+
+    function renderMembers() {
+      const grid = document.getElementById('membersGrid');
+      grid.innerHTML = '';
+
+      members.forEach((m, index) => {
+        const card = document.createElement('div');
+        card.className = `y2k-box rounded-xl p-4 flex flex-col justify-between ${m.color}`;
+
+        const avatarHtml = m.photo
+          ? `<img src="${m.photo}" alt="${m.name}" class="w-full h-56 object-cover rounded-lg border-4 border-black bg-black" />`
+          : `<div class="w-full h-56 rounded-lg border-4 border-dashed border-current flex flex-col items-center justify-center bg-black/40 p-3 text-center">
+               <span class="text-6xl mb-2">${m.emoji}</span>
+               <span class="text-xs font-bold opacity-80">ჯერ ფოტო არ ატვირთულა</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="${m.badgeColor} font-black text-xs px-2.5 py-1 rounded border-2 border-black">
+                #${index + 1 < 10 ? '0' + (index + 1) : index + 1} • ჭის წევრი
+              </span>
+              <button onclick="openEditMember(${index})" class="win95-btn px-2 py-0.5 text-xs" title="ტექსტის შეცვლა">
+                ✏️ შეცვლა
+              </button>
+            </div>
+
+            <div class="relative mb-3">
+              ${avatarHtml}
+              <label class="mt-2 w-full cursor-pointer win95-btn py-2 px-3 rounded text-center text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-yellow-200 transition">
+                📸 <span>${m.photo ? 'ფოტოს შეცვლა' : 'ფოტოს ჩასმა'}</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMemberPhoto(event, ${index})" />
+              </label>
+            </div>
+
+            <h3 class="text-2xl font-black tracking-tight text-white drop-shadow-[2px_2px_0_#000]">
+              ${m.name}
+            </h3>
+            <div class="text-sm sm:text-base font-black text-[#fff01f] mb-2">
+              ${m.nickname}
+            </div>
+          </div>
+
+          <div class="bg-black/60 border-2 border-current rounded-lg p-3 mt-2 text-xs sm:text-sm">
+            <div class="font-black uppercase opacity-75 text-[11px] mb-1">⚡ მთავარი თვისება:</div>
+            <p class="font-semibold leading-relaxed text-white">${m.superpower}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function compressImage(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadMemberPhoto(event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      playRetroSound('beep');
+      compressImage(file, 500, (dataUrl) => {
+        members[index].photo = dataUrl;
+        saveMembers();
+        renderMembers();
+      });
+    }
+
+    function openEditMember(index) {
+      playRetroSound('beep');
+      const m = members[index];
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = `✏️ ${m.name} — დოსიეს რედაქტირება`;
+      document.getElementById('modalBody').innerHTML = `
+        <div>
+          <label class="block text-xs font-black mb-1">მეტსახელი / სტატუსი:</label>
+          <input id="editNickname" type="text" value="${m.nickname.replace(/"/g, '&quot;')}" class="w-full border-2 border-black p-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">სასაცილო აღწერა:</label>
+          <textarea id="editSuperpower" rows="3" class="w-full border-2 border-black p-2 text-sm font-bold">${m.superpower}</textarea>
+        </div>
+      `;
+      document.getElementById('modalSaveBtn').onclick = () => {
+        members[index].nickname = document.getElementById('editNickname').value;
+        members[index].superpower = document.getElementById('editSuperpower').value;
+        saveMembers();
+        renderMembers();
+        drawWheel();
+        closeModal();
+        playRetroSound('beep');
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 4. SPINNING WHEEL (სუფრისა და ცოდვების ბორბალი)
+    // ==========================================
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wCtx = wheelCanvas.getContext('2d');
+    const sliceColors = [
+      '#ff00cc', '#39ff14', '#00ffff', '#fff01f', '#ff5500',
+      '#a855f7', '#ec4899', '#10b981', '#3b82f6', '#f59e0b', '#ef4444'
+    ];
+    let currentAngle = 0;
+    let isSpinning = false;
+
+    function drawWheel() {
+      const numSlices = members.length;
+      const arc = (2 * Math.PI) / numSlices;
+      const centerX = wheelCanvas.width / 2;
+      const centerY = wheelCanvas.height / 2;
+      const radius = wheelCanvas.width / 2 - 6;
+
+      wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+      for (let i = 0; i < numSlices; i++) {
+        const angle = currentAngle + i * arc;
+        wCtx.beginPath();
+        wCtx.fillStyle = sliceColors[i % sliceColors.length];
+        wCtx.moveTo(centerX, centerY);
+        wCtx.arc(centerX, centerY, radius, angle, angle + arc);
+        wCtx.lineTo(centerX, centerY);
+        wCtx.fill();
+        wCtx.lineWidth = 3;
+        wCtx.strokeStyle = '#000000';
+        wCtx.stroke();
+
+        // Draw member name
+        wCtx.save();
+        wCtx.translate(centerX, centerY);
+        wCtx.rotate(angle + arc / 2);
+        wCtx.textAlign = 'right';
+        wCtx.fillStyle = '#000000';
+        wCtx.font = '900 14px "Noto Sans Georgian", sans-serif';
+        wCtx.fillText(members[i].name, radius - 16, 5);
+        wCtx.restore();
+      }
+
+      // Center cap
+      wCtx.beginPath();
+      wCtx.arc(centerX, centerY, 24, 0, 2 * Math.PI);
+      wCtx.fillStyle = '#000000';
+      wCtx.fill();
+      wCtx.lineWidth = 3;
+      wCtx.strokeStyle = '#ffffff';
+      wCtx.stroke();
+
+      wCtx.fillStyle = '#fff01f';
+      wCtx.font = 'bold 14px sans-serif';
+      wCtx.textAlign = 'center';
+      wCtx.fillText('🕳️', centerX, centerY + 5);
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      const btn = document.getElementById('spinWheelBtn');
+      const resultText = document.getElementById('wheelResultText');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      resultText.textContent = '🌀 ბორბალი ტრიალებს... ვინ იქნება?!';
+
+      const spinDuration = 3200;
+      const extraSpins = (5 + Math.random() * 4) * 2 * Math.PI;
+      const startAngle = currentAngle;
+      const startTime = performance.now();
+      let lastSlice = -1;
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / spinDuration, 1);
+        // Ease-out cubic
+        const ease = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + extraSpins * ease;
+        drawWheel();
+
+        const numSlices = members.length;
+        const arc = (2 * Math.PI) / numSlices;
+        const normalized = (1.5 * Math.PI - (currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        const currentSlice = Math.floor(normalized / arc);
+        if (currentSlice !== lastSlice) {
+          playRetroSound('tick');
+          lastSlice = currentSlice;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          playRetroSound('win');
+
+          const chosen = members[currentSlice];
+          const task = document.getElementById('wheelTaskSelect').value;
+          resultText.innerHTML = `🎉 <span class="text-[#39ff14] underline">${chosen.name}</span> (${chosen.nickname}) — ${task}`;
+        }
+      }
+
+      requestAnimationFrame(animateSpin);
+    }
+
+    // ==========================================
+    // 5. INTERACTIVE WELL ORACLE ("ჩაიხედე ჭაში")
+    // ==========================================
+    const wellProphecies = [
+      '🥟 ჭის ექო ამბობს: დღეს საღამოს ხინკლის სუნი იგრძნობა — გიგი უკვე თვლის პორციებს!',
+      '⏳ საბამ ახლახანს დაწერა „გამოვედი“ — რეალურად 45 წუთში მოვა ჭასთან!',
+      '⌨️ თათუმ (თქთუ) ჩატში რაღაც დაწერა და ახლა ყველა ცდილობს გამოიცნოს რა იგულისხმა!',
+      '☕ კაფეში 1 ყავით 4 საათი ჯდომა გარანტირებულია — ნინიმ უკვე დაიწყო ახალი ამბის მოყოლა!',
+      '🎩 გიომ (მორფეუსმა) ისეთი სერიოზული სახე მიიღო, აშკარად ახალი გეგმა აქვს!',
+      '⚡ ლუკა (ნეო) უკვე ემზადება, რომ საერთო შეკრებიდან პირველი გაიპაროს!',
+      '🌟 თემო (გალა) უკვე ადგილზეა და უბნის ჭას წითელ ხალიჩად აქცევს!',
+      '😂 გვანცამ სიცილი დაიწყო და მთელი უბანი ფანჯრებიდან იყურება!',
+      '📋 ნინო ისევ ცდილობს გაარკვიოს, საბოლოოდ სად მივდივართ და რომელ საათზე!',
+      '🔮 ქეთიმ თქვა: „მე ხომ გეუბნებოდით!“ — და როგორც ყოველთვის, მართალი აღმოჩნდა!',
+      '🧱 გიორგიმ შეგვახსენა, რომ Band of Wall-ს არავინ არ ასწორებს Band of Well-ზე!'
+    ];
+
+    function consultWell() {
+      playRetroSound('splash');
+      const ripple = document.getElementById('wellRipple');
+      const coin = document.getElementById('fallingCoin');
+      const output = document.getElementById('wellOutputText');
+
+      ripple.classList.remove('ripple-active');
+      coin.classList.remove('coin-dropping');
+      void ripple.offsetWidth;
+      ripple.classList.add('ripple-active');
+      coin.classList.add('coin-dropping');
+
+      output.textContent = '🌊 ბლუპ... 20-თეთრიანი ჭაში ჩავარდა...';
+      setTimeout(() => {
+        const randomMsg = wellProphecies[Math.floor(Math.random() * wellProphecies.length)];
+        output.textContent = randomMsg;
+      }, 420);
+    }
+
+    // ==========================================
+    // 6. EXCUSE GENERATOR ("გაპრავების გენერატორი")
+    // ==========================================
+    const excusesList = [
+      '„უბნის ჭასთან მეზობელმა გამაჩერა და 40 წუთი ამინდის პროგნოზს მიყვებოდა, ვერ გამოვიქეცი!“',
+      '„სახინკლის წინ რიგში მოვხვდი და ბანდის ღირსებას ვიცავდი, 5 წუთში მანდ ვარ!“',
+      '„ინგლისურის ლექსიკონში ვეძებდი Well-სა და Wall-ს შორის სხვაობას და დრო გამეპარა!“',
+      '„მარშრუტკის მძღოლს ხურდა არ ჰქონდა და ნახევარი თბილისი შემოვლითი გზით მატარა!“',
+      '„კაფეს კართან ვიდექი და მეგონა შიგნით იყავით, თურმე სხვა ქუჩაზე ვმდგარვარ!“',
+      '„ტელეფონი 1%-ზე მქონდა, სატენი ვეძებე და შემთხვევით ჩამეძინა 15 წუთით!“',
+      '„ლიფტში გავიჭედე მეზობლის ბებიასთან ერთად და ჭის ბანდის ისტორიას ვუყვებოდი!“',
+      '„უკვე თქვენსკენ მოვდივარ, პროსტა ფეხსაცმლის თასმა გამეხსნა ოთხჯერ ზედიზედ!“'
+    ];
+
+    function generateExcuse() {
+      playRetroSound('beep');
+      const output = document.getElementById('excuseOutputText');
+      let next = excusesList[Math.floor(Math.random() * excusesList.length)];
+      while (next === output.textContent && excusesList.length > 1) {
+        next = excusesList[Math.floor(Math.random() * excusesList.length)];
+      }
+      output.textContent = next;
+    }
+
+    function copyExcuse() {
+      playRetroSound('win');
+      const text = document.getElementById('excuseOutputText').textContent;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copyExcuseBtn');
+      const orig = btn.textContent;
+      btn.textContent = '✅ დაკოპირდა!';
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1500);
+    }
+
+    // ==========================================
+    // 7. THE WALL OF MEMES & GALLERY
+    // ==========================================
+    const defaultWallItems = [
+      {
+        id: 'w1',
+        caption: 'როცა გუგლ თრანსლეითმა გითხრა Well და შენ მაინც Wall დაწერე 🧠',
+        emoji: '🧱🕳️',
+        photo: null,
+        rotate: 'rotate-[-1.5deg]'
+      },
+      {
+        id: 'w2',
+        caption: 'როცა 11 კაციდან 10 ამბობს „5 წუთში ჭასთან ვარ“ და არავინ ჩანს ⏳',
+        emoji: '🕳️👀',
+        photo: null,
+        rotate: 'rotate-[1.5deg]'
+      },
+      {
+        id: 'w3',
+        caption: 'ბოლო ხინკლისთვის ბრძოლა სუფრაზე — Band of Wall-ის კლასიკა 🥟',
+        emoji: '🥟🔥',
+        photo: null,
+        rotate: 'rotate-[-1deg]'
+      }
+    ];
+
+    let wallItems = JSON.parse(localStorage.getItem('bandOfWall_gallery_v2')) || defaultWallItems;
+
+    function saveWall() {
+      try {
+        localStorage.setItem('bandOfWall_gallery_v2', JSON.stringify(wallItems));
+      } catch (e) {
+        showToast('⚠️ მეხსიერება შეივსო! წაშალე ძველი ფოტო ახლის დასამატებლად.');
+      }
+    }
+
+    function renderWall() {
+      const gallery = document.getElementById('wallGallery');
+      gallery.innerHTML = '';
+
+      wallItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = `bg-white text-black p-3 pb-5 border-4 border-black shadow-[6px_6px_0_#00ffff] ${item.rotate} hover:rotate-0 transition relative`;
+
+        const mediaHtml = item.photo
+          ? `<img src="${item.photo}" alt="Meme" class="w-full h-56 object-cover border-2 border-black bg-black" />`
+          : `<div class="w-full h-56 bg-gradient-to-tr from-[#1e1b4b] to-[#701a75] border-2 border-black flex items-center justify-center text-6xl">
+               ${item.emoji}
+             </div>`;
+
+        card.innerHTML = `
+          <div class="w-5 h-5 rounded-full bg-red-600 border-2 border-black mx-auto -mt-5 mb-2 shadow"></div>
+          ${mediaHtml}
+          <p class="mt-3 font-black text-sm sm:text-base text-center leading-snug">
+            ${item.caption}
+          </p>
+          <button onclick="deleteWallItem(${idx})" class="mt-2 mx-auto block text-[11px] text-red-600 font-bold hover:underline">
+            [წაშლა]
+          </button>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function addWallPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      playRetroSound('beep');
+
+      compressImage(file, 600, (dataUrl) => {
+        const modal = document.getElementById('customModal');
+        document.getElementById('modalTitle').textContent = '🧱 დააწერე სასაცილო ტექსტი ფოტოს';
+        document.getElementById('modalBody').innerHTML = `
+          <img src="${dataUrl}" class="w-full h-40 object-cover border-2 border-black" />
+          <div>
+            <label class="block text-xs font-black mb-1">ფოტოს წარწერა:</label>
+            <input id="wallCaptionInput" type="text" placeholder="მაგ: ჭის ბანდის მორიგი შეკრება..." class="w-full border-2 border-black p-2 text-sm font-bold" />
+          </div>
+        `;
+        document.getElementById('modalSaveBtn').onclick = () => {
+          const cap = document.getElementById('wallCaptionInput').value.trim() || 'ჭის ბანდის საიდუმლო არქივი 🔥';
+          const rotations = ['rotate-[-2deg]', 'rotate-[1.5deg]', 'rotate-[-1deg]', 'rotate-[2deg]'];
+          wallItems.unshift({
+            id: 'w_' + Date.now(),
+            caption: cap,
+            emoji: '🔥',
+            photo: dataUrl,
+            rotate: rotations[Math.floor(Math.random() * rotations.length)]
+          });
+          saveWall();
+          renderWall();
+          closeModal();
+          playRetroSound('splash');
+        };
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    }
+
+    function deleteWallItem(idx) {
+      playRetroSound('beep');
+      wallItems.splice(idx, 1);
+      saveWall();
+      renderWall();
+    }
+
+    // ==========================================
+    // 8. VISITOR COUNTER & RESET HELPER
+    // ==========================================
+    function initVisitorCounter() {
+      let count = parseInt(localStorage.getItem('bandOfWall_visits_v2') || '1337', 10);
+      count += 1;
+      localStorage.setItem('bandOfWall_visits_v2', count.toString());
+      document.getElementById('visitorCounter').textContent = count.toString().padStart(6, '0');
+    }
+
+    function showToast(msg) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = '⚠️ შეტყობინება';
+      document.getElementById('modalBody').innerHTML = `<p class="text-sm font-bold">${msg}</p>`;
+      document.getElementById('modalSaveBtn').onclick = closeModal;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function resetAllData() {
+      playRetroSound('beep');
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = '🔄 საწყის პარამეტრებზე დაბრუნება';
+      document.getElementById('modalBody').innerHTML = `<p class="text-sm font-bold">ნამდვილად გინდა ატვირთული ფოტოებისა და ცვლილებების წაშლა?</p>`;
+      document.getElementById('modalSaveBtn').onclick = () => {
+        localStorage.removeItem('bandOfWall_members_v2');
+        localStorage.removeItem('bandOfWall_gallery_v2');
+        members = JSON.parse(JSON.stringify(defaultMembers));
+        wallItems = JSON.parse(JSON.stringify(defaultWallItems));
+        renderMembers();
+        renderWall();
+        drawWheel();
+        closeModal();
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Initialize on load
+    window.onload = function() {
+      renderMembers();
+      renderWall();
+      drawWheel();
+      initVisitorCounter();
+    };
+  </script>
+</body>
+</html>
